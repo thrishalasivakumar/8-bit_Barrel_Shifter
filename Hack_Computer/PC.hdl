@@ -1,0 +1,14 @@
+CHIP PC {
+    IN in[16],load,inc,reset;
+    OUT out[16];
+
+    PARTS:
+    // Put your code here:
+	Or(a=load,b=reset,out=o1);
+	Or(a=o1,b=inc,out=o2);
+	Register(in=resetout,load=o2,out=out,out=regout);
+	Inc16(in=regout,out=incout);
+        Mux16(a=false,b=incout,sel=inc,out=incrementout);
+	Mux16(a=incrementout,b=in,sel=load,out=loadout);
+	Mux16(a=loadout,b=false,sel=reset,out=resetout);
+}
